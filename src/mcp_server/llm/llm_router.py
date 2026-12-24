@@ -25,7 +25,7 @@ class LLMRouter:
     def _load_config(self):
         """从文件加载配置"""
         if self.config_file.exists():
-            with open(self.config_file) as f:
+            with open(self.config_file, encoding="utf-8-sig") as f:
                 self._config = json.load(f)
         else:
             self._config = {"provider": "deepseek", "scenes": {}}
@@ -33,7 +33,7 @@ class LLMRouter:
     def _save_config(self):
         """保存配置到文件"""
         self.config_file.parent.mkdir(parents=True, exist_ok=True)
-        with open(self.config_file, "w") as f:
+        with open(self.config_file, "w", encoding="utf-8") as f:
             json.dump(self._config, f, indent=2)
 
     def configure(self, provider: str, api_key: str, base_url: str = None, custom_model: str = None):

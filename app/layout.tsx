@@ -6,6 +6,7 @@ export const metadata: Metadata = {
   title: 'InvestBrain — 投资第二大脑',
   description: '有经验投资者的纪律自主工具。锚定最重要的事，不被市场吹走。',
   alternates: { canonical: '/' },
+  icons: { icon: '/favicon.svg' },
   openGraph: {
     title: 'InvestBrain — 投资第二大脑',
     description: '有经验投资者的纪律自主工具',
@@ -29,6 +30,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="zh-CN">
       <head>
+        <link rel="stylesheet" href="/mf-gh-v4.css" data-mf-gh="v4" />
         <script defer src="https://cloud.umami.is/script.js" data-website-id="fa3ce74-eb17-412d-abd1-348e1228231c"></script>
         <script
           type="application/ld+json"

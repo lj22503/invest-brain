@@ -1,5 +1,32 @@
 # PROGRESS — invest-brain
 
+## 2026-10-20 · GetNotes → 纪律层输入（新增同步脚本）
+
+### 背景
+纪律层（想法卡 / 行为模式 / 矛盾检测）只读 `data/memory/memory.db` 的 `thoughts` 表，
+而实际的投资判断大量写在 GetNotes（口述 → Obsidian `03-Resources/GetNotes`）。
+核对发现 `thoughts` 表此前 **0 条**，纪律层等于空转。
+
+### 改动
+1. `scripts/getnotes_ingest.py`（新增）— 纯本地、无 LLM、无联网
+   - 扫 `D:\ObsidianVault\03-Resources\GetNotes\*.md`（可选 `--include-daily` 加投资周记）
+   - 三层过滤：强投资词（标题加权）→ 排除「工具/看板/测评/求职」类标题 → 要第一人称（标题命中或正文「我」≥8）
+   - 增量：`data/memory/getnotes_index.json` 记 note key → thought_id，重复运行只补新增
+   - 写入 `thoughts`，`indicator='getnotes'` 标来源；文本前缀 `[GetNotes YYYY-MM-DD] 标题`
+   - 默认预演，`--apply` 才写库；`--purge --apply` 可整批回滚
+2. 首跑：since 2026-08-01，入选 22 篇，写入 22 条（`thoughts` 由 0 → 22）
+
+### 用法
+```bash
+python scripts/getnotes_ingest.py                      # 预演
+python scripts/getnotes_ingest.py --apply              # 增量写库
+python scripts/getnotes_ingest.py --apply --since 2026-07-01 --include-daily
+```
+
+### 遗留
+- 2026-07-01 起全量约 105 篇未回填，先观察 22 条对行为模式检测的信噪比
+- 尚未挂定时：建议并入每日 22:00 的 agent-bus 复盘 cron
+
 ## 2026-09-10 · 埋点基础 SDK（B 方案起步）
 
 ### 背景

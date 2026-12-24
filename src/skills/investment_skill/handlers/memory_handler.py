@@ -63,19 +63,24 @@ class MemoryHandler:
         self, new_idea: Dict[str, Any], profile: Dict[str, Any]
     ) -> Optional[Dict[str, Any]]:
         """
-        检测用户言行矛盾
+        检测用户言行矛盾（真实语义判定：将新想法与本地用户历史活跃记录
+        逐条对比，由 LLM 判定是否矛盾）。
         """
-        #简单规则检测
-        ticker = new_idea.get("ticker", "")
-        risk = profile.get("risk_preference", "moderate")
-        contradictions = []
+        from mcp_server.tools.contradiction_tools import detect_with_history
 
-        # 如果用户偏保守但想法激进
-        if risk == "conservative" and new_idea.get("price") and new_idea.get("price") < 0:
-            contradictions.append("您的风险偏好偏保守，但当前想法涉及下跌趋势")
+        if isinstance(new_idea, dict):
+            import json
+            text = json.dumps(new_idea, ensure_ascii=False)
+        else:
+            text = str(new_idea)
 
-        if contradictions:
-            return {"has_contradiction": True, "details": contradictions}
+        result = detect_with_history(user_id="local", new_statement=text)
+        if result.get("has_contradiction"):
+            return {
+                "has_contradiction": True,
+                "details": result.get("conflicts", []),
+                "reason": result.get("reason", ""),
+            }
         return None
 
     def get_user_profile_action(self) -> Dict[str, Any]:

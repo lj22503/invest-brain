@@ -44,7 +44,7 @@ InvestBrain 是一款面向有经验投资者的"投资第二大脑"——本地
 |---|---|
 | LLM | DeepSeek API（Key 本地保存，桌面端经 sidecar 代理） |
 | RAG | Chroma 向量库 + ONNX 本地 embeddings |
-| 协议 | MCP Server（Model Context Protocol，39 个工具） |
+| 协议 | MCP Server（Model Context Protocol，64 个工具） |
 | 后端 | Python + FastAPI（sidecar HTTP，127.0.0.1:8765） |
 | 前端 / 桌面 | Next.js（export）+ Tauri 2 |
 | 数据源 | AKShare（A 股行情）、PushPlus（微信推送） |
@@ -80,7 +80,7 @@ python server.py
 - 产品定位：非投资建议，不荐股、不承诺收益
 - RAG 回答锚定原文，降低幻觉
 - Key 与数据均本地保存（`.gitignore` 保护，不入库）
-- 工具清单与 server.json 注册一致（39 个）
+- 工具清单与 server.json 注册一致（64 个）
 
 ## 搜索关键词
 

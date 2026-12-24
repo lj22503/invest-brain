@@ -216,7 +216,7 @@ powershell -ExecutionPolicy Bypass -File scripts/configure_pushplus.ps1
 }
 ```
 
-> 配置完成后**重启 Claude Desktop**，会在工具栏出现"投资助手"图标（39 个工具，与 `server.json` 注册的工具清单一致）。
+> 配置完成后**重启 Claude Desktop**，会在工具栏出现"投资助手"图标（64 个工具，与 `server.json` 注册的工具清单一致）。
 
 ---
 
@@ -277,9 +277,19 @@ data/
 
 ---
 
-## MCP Tools（40 个）
+## MCP Tools（64 个）
 
 ```json
+// 情景教练（8）
+"coaching_start_coaching(scenario, context)",
+"coaching_continue_coaching(session_id, user_input)",
+"coaching_abandon_coaching(session_id)",
+"coaching_list_coaching_scenarios()",
+"coaching_switch_to_simple(session_id)",
+"coaching_compare_history(session_id)",
+"coaching_suggest_thresholds(session_id)",
+"coaching_iterate_judgment(session_id)",
+
 // 想法记录（3）
 "thought_record_thought(text)",
 "thought_search_memories(query)",
@@ -315,6 +325,28 @@ data/
 // 通知配置（2）
 "notify_configure_notifier(channel, webhook_url)",
 "notify_get_notifier_config()",
+
+// 用户知识库（5）
+"user_knowledge_add(doc)",
+"user_knowledge_update(doc_id, doc)",
+"user_knowledge_delete(doc_id)",
+"user_knowledge_list()",
+"user_knowledge_search(query)",
+
+// 用户画像与活跃（6）
+"user_create_profile(data)",
+"user_get_profile()",
+"user_update_profile(data)",
+"user_record_activity(data)",
+"user_get_activity_stats()",
+"user_get_retention()",
+
+// 券商交割单（5）
+"broker_supported_formats()",
+"broker_import_statement(path, format)",
+"broker_list_trades()",
+"broker_get_trade_stats()",
+"broker_get_imports()",
 
 // 行情数据 — AKShare（5）
 "market_get_stock_quote(ticker)",

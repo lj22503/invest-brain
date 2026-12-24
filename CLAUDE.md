@@ -47,7 +47,14 @@ invest-brain/
 │   │   │   ├── rag_tools.py        # 投资 RAG
 │   │   │   ├── memory_tools.py     # 记忆系统
 │   │   │   ├── reminder_tools.py   # 提醒系统
-│   │   │   └── pattern_tools.py    # 行为模式
+│   │   │   ├── pattern_tools.py    # 行为模式
+│   │   │   ├── report_tools.py     # 周报/月报
+│   │   │   ├── roundtable_tools.py # 大师圆桌
+│   │   │   ├── coaching_tools.py   # 情景教练
+│   │   │   ├── user_knowledge_tools.py # 用户知识库
+│   │   │   ├── user_tools.py       # 用户画像/活跃
+│   │   │   ├── broker_tools.py     # 券商交割单导入
+│   │   │   └── notifier_tools.py   # 通知配置
 │   │   ├── datasources/   # 数据源
 │   │   │   ├── akshare_datasource.py
 │   │   │   └── tushare_datasource.py
@@ -103,18 +110,23 @@ invest-brain/
 
 ## 当前状态
 
-**阶段**：Phase 6 完成，核心功能可用
+**阶段**：Phase 6 完成 + 桌面端已上线，核心功能可用
 
 **已完成**：
-- ✅ MCP Server（40个工具）
+- ✅ MCP Server（64个工具，14 个工具组）
 - ✅ DeepSeek LLM 集成
 - ✅ Tushare/AKShare 数据源
 - ✅ 行为模式挖掘 MVP
-- ✅ 多通道通知
+- ✅ 多通道通知（PushPlus/飞书/钉钉/Bark）
+- ✅ A股券商交割单 CSV 导入（解析+SQLite 入库）
+- ✅ 情景教练（Coaching）
+- ✅ 用户知识库（User Knowledge）
+- ✅ 桌面客户端（Tauri 壳 + 本地 sidecar，`%APPDATA%\InvestBrain\data`）
+- ✅ 线上试聊页（Vercel：invest-brain-mocha.vercel.app）
 
 **待完成**：
-- ⏳ ONNX 模型下载（向量检索）
-- ⏳ 前端对话界面
+- ⏳ 云端周报/月报（AI 生成）
+- ⏳ 跨设备数据同步
 - ⏳ 用户认证系统
 
 ---

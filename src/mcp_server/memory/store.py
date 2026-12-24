@@ -174,14 +174,20 @@ class MemoryStore:
 
     def add_decision(self, ticker: str, action: str, price: Optional[float] = None,
                      reason: Optional[str] = None) -> str:
-        """Add a decision record"""
+        """Add a decision record.
+
+        2026-11-28 修：decisions.id 是 INTEGER PRIMARY KEY AUTOINCREMENT，
+        旧代码却插入字符串 'dec_<ts>'，触发 sqlite3.IntegrityError: datatype mismatch，
+        导致 record_decision / MCP 工具全部写不进（decisions 长期为 0）。
+        改为不传 id，让 SQLite 自增，再用 lastrowid 返回。
+        """
         conn = self._get_conn()
         cursor = conn.cursor()
-        decision_id = f"dec_{int(time.time())}"
         cursor.execute(
-            "INSERT INTO decisions (id, ticker, action, price, reason) VALUES (?, ?, ?, ?, ?)",
-            (decision_id, ticker, action, price, reason)
+            "INSERT INTO decisions (ticker, action, price, reason) VALUES (?, ?, ?, ?)",
+            (ticker, action, price, reason)
         )
+        decision_id = f"dec_{cursor.lastrowid}"
         conn.commit()
         conn.close()
         return decision_id

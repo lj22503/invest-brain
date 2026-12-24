@@ -5,23 +5,53 @@ import { DownloadButton } from './DownloadButton';
 
 export function TopNav() {
   return (
-    <nav className="fixed top-0 left-0 right-0 z-50 px-16 py-6 flex justify-between items-center bg-paper/95 backdrop-blur-sm border-b border-border">
-      <Link href="/" className="font-serif text-xl font-bold tracking-tight">
-        Brain<span className="text-vermillion">.</span>
-      </Link>
-
-      <div className="flex items-center gap-10 text-sm text-ink-light">
-        <Link href="/#features" className="hover:text-ink transition-colors">
-          功能
+    <header
+      className="mf-gh"
+      data-mf-gh="v4"
+      data-fixed="1"
+      style={
+        {
+          '--mf-gh-bg': '#FCFAF6',
+          '--mf-gh-ink': '#241A12',
+          '--mf-gh-muted': '#5C4B3D',
+          '--mf-gh-line': '#E3DBD0',
+          '--mf-gh-accent': '#E05E0A',
+          '--mf-gh-home': '#E05E0A',
+        } as React.CSSProperties
+      }
+    >
+      <div className="mf-gh-row1">
+        <a
+          className="mf-gh-home"
+          href="https://mangofolio.com/?utm_source=brain&utm_medium=brand"
+          aria-label="mangofolio 主站"
+        >
+          <img src="/favicon.svg" width="24" height="24" alt="" />
+          <span>mangofolio</span>
+        </a>
+        <span className="mf-gh-hair" aria-hidden="true" />
+        <Link href="/" className="mf-gh-name">
+          投资大脑<em>· 守得住</em>
         </Link>
-        <Link href="/#coaching" className="hover:text-ink transition-colors">
-          学习辅导
-        </Link>
-        <Link href="/try" className="hover:text-ink transition-colors">
-          试聊
-        </Link>
-        <DownloadButton variant="ghost" />
+        <button
+          className="mf-gh-burger"
+          type="button"
+          aria-label="展开本站菜单"
+          onClick={(e) => e.currentTarget.closest('.mf-gh')?.classList.toggle('is-open')}
+        >
+          ☰
+        </button>
       </div>
-    </nav>
+      <div className="mf-gh-row2">
+        <nav className="mf-gh-nav" aria-label="本站导航">
+          <Link href="/#features">功能</Link>
+          <Link href="/#coaching">学习辅导</Link>
+          <Link href="/try">试聊</Link>
+        </nav>
+        <div style={{ marginLeft: 'auto' }}>
+          <DownloadButton variant="ghost" />
+        </div>
+      </div>
+    </header>
   );
 }

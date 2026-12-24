@@ -139,15 +139,38 @@ class MasterAnalystHandler:
         self, user_idea: str, masters: List[str]
     ) -> Optional[Dict[str, Any]]:
         """
-        检测用户想法与大师思想的冲突
+        检测用户想法与大师思想的冲突（真实语义判定：将用户想法与
+        各大师核心思想/方法论文本交由 LLM 判定是否矛盾）。
         """
         if not masters:
             return None
-        result = ask_investment(user_idea)
-        answer = result.get("answer", "")
+        from mcp_server.tools.contradiction_tools import check_contradiction as llm_check
+
+        details = []
+        for master in masters:
+            info = self.SUPPORTED_MASTERS.get(master, {})
+            core = "、".join(info.get("core_ideas", []))
+            method = "、".join(info.get("methodology", []))
+            if not core and not method:
+                continue
+            master_views = f"{master}的核心思想：{core}；方法论：{method}"
+            verdict = llm_check(user_idea, master_views)
+            details.append(
+                {
+                    "master": master,
+                    "has_contradiction": verdict.get("has_contradiction", False),
+                    "reason": verdict.get("reason", verdict.get("error", "")),
+                }
+            )
+
+        any_conflict = any(d["has_contradiction"] for d in details)
         return {
-            "has_contradiction": False,
-            "analysis": answer,
+            "has_contradiction": any_conflict,
+            "details": details,
+            "analysis": (
+                "用户想法与所选大师思想存在矛盾" if any_conflict
+                else "用户想法与所选大师思想未发现矛盾"
+            ),
         }
 
     def get_master_overview(self, master_name: str) -> Dict[str, Any]:

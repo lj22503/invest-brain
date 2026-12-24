@@ -38,7 +38,7 @@ class PatternDetector:
     def __init__(self, db_path: str = "data/memory/memory.db"):
         self.db_path = Path(db_path)
         if not self.db_path.is_absolute():
-            self.db_path = Path(__file__).resolve().parents[2] / db_path
+            self.db_path = Path(__file__).resolve().parents[3] / db_path
 
     def _get_conn(self) -> sqlite3.Connection:
         conn = sqlite3.connect(str(self.db_path))

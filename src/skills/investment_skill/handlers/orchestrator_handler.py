@@ -38,6 +38,7 @@ _INTENT_MAP = {
         "triggers": [
             "我的持仓", "我之前", "关于", "的想法",
             "我的投资原则", "行为模式",
+            "矛盾", "冲突", "自相矛盾", "不一致",
         ],
     },
     "reminder-scheduler": {
@@ -91,7 +92,18 @@ def _route_to_handler(intent: str, user_input: str, handler_info: Dict) -> Dict[
     elif intent_name == "knowledge-rag":
         return h.handle(user_input)
     elif intent_name == "memory-keeper":
-        return h.handle(user_input, mode="query")
+        result = h.handle(user_input, mode="query")
+        # 矛盾检测入口：输入含矛盾/冲突/不一致意图时，对用户想法做真实语义矛盾判定
+        if any(k in user_input for k in ("矛盾", "冲突", "自相矛盾", "不一致")):
+            try:
+                contradiction = h.detect_contradiction(
+                    {"text": user_input}, {"risk_preference": "moderate"}
+                )
+                if contradiction:
+                    result["contradiction"] = contradiction
+            except Exception as e:
+                result["contradiction_error"] = str(e)
+        return result
     elif intent_name == "reminder-scheduler":
         return h.handle(user_input)
     elif intent_name == "master-analyst":
@@ -123,6 +135,9 @@ def _summarize_result(intent: str, result: Dict[str, Any]) -> str:
     elif intent == "memory-keeper":
         results = result.get("results", [])
         count = result.get("count", 0)
+        contradiction = result.get("contradiction")
+        if contradiction and contradiction.get("has_contradiction"):
+            return f"⚠️ 发现矛盾：{contradiction.get('reason', '')}"
         if count == 0:
             return "📭 还没有相关记忆"
         return f"📖 找到 {count} 条相关记忆"

@@ -28,6 +28,7 @@ class PatternReport:
         Returns:
             格式化的文本报告
         """
+        analysis_results = self._normalize(analysis_results)
         date_str = datetime.now().strftime("%Y-%m-%d")
         period_label = "周报" if period == "weekly" else "月报"
 
@@ -77,6 +78,41 @@ class PatternReport:
         ])
 
         return '\n'.join(lines)
+
+    def _normalize(self, analysis_results: dict) -> dict:
+        """兼容 list / dict 两种模式结果值，统一为摘要 dict。"""
+        normalized = {}
+        for ptype, val in analysis_results.items():
+            if isinstance(val, list):
+                if not val:
+                    continue
+                count = 0
+                sev = "中"
+                last_time = None
+                insights = []
+                for rec in val:
+                    if not isinstance(rec, dict):
+                        continue
+                    count += 1
+                    s = rec.get("severity")
+                    if s:
+                        sev = s
+                    lt = rec.get("created_at") or rec.get("time") or rec.get("date")
+                    if lt and (last_time is None or str(lt) > str(last_time)):
+                        last_time = str(lt)
+                    trigger = rec.get("trigger") or rec.get("reason") or rec.get("suggestion")
+                    if trigger:
+                        insights.append(str(trigger)[:60])
+                normalized[ptype] = {
+                    "count": count,
+                    "severity": sev,
+                    "last_time": last_time,
+                    "insight": "；".join(insights[:3]) or "N/A",
+                    "suggestion": "复盘近期行为，识别触发条件后制定对应规则",
+                }
+            elif isinstance(val, dict):
+                normalized[ptype] = val
+        return normalized
 
     def _type_label(self, pattern_type: str) -> str:
         """模式类型中文标签"""

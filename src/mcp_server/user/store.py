@@ -244,6 +244,46 @@ class UserStore:
         self.touch(user_id)
         return activity_id
 
+    def get_recent_activity(
+        self,
+        user_id: str = "local",
+        activity_type: str = None,
+        limit: int = 20,
+        exclude_id: int = None,
+    ) -> list:
+        """返回用户最近的活跃记录（id, activity_type, detail, created_at）。
+
+        供矛盾检测等场景对比历史言论使用，按时间倒序。
+
+        Args:
+            user_id: 用户 ID（默认 local）
+            activity_type: 可选，仅返回指定类型
+            limit: 最大条数
+            exclude_id: 可选，排除指定记录 id（如刚写入的自身）
+
+        Returns:
+            [(id, activity_type, detail, created_at), ...]
+        """
+        conn = self._get_conn()
+        cursor = conn.cursor()
+        if activity_type:
+            cursor.execute(
+                "SELECT id, activity_type, detail, created_at FROM user_activity "
+                "WHERE user_id = ? AND activity_type = ? ORDER BY id DESC LIMIT ?",
+                (user_id, activity_type, limit),
+            )
+        else:
+            cursor.execute(
+                "SELECT id, activity_type, detail, created_at FROM user_activity "
+                "WHERE user_id = ? ORDER BY id DESC LIMIT ?",
+                (user_id, limit),
+            )
+        rows = cursor.fetchall()
+        conn.close()
+        if exclude_id is not None:
+            rows = [r for r in rows if r[0] != exclude_id]
+        return rows
+
     def get_activity_stats(self, user_id: str = "local", days: int = 30) -> dict:
         """Return activity statistics for the last N days.
 

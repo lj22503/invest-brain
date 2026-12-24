@@ -115,9 +115,11 @@ def record_activity(
     detail: str = "",
     user_id: str = "local",
 ) -> dict:
-    """记录一次用户活跃事件（自动更新 last_active_at）。
+    """记录一次用户活跃事件（自动更新 last_active_at，并自动做矛盾检测）。
 
     供其他工具/Agent 在关键行为后调用，用于留存与活跃度统计。
+    记录写入后，会将 detail 与用户最近的历史记录做语义级矛盾检测
+    （LLM 判定），结果随返回值返回给上层。
 
     Args:
         activity_type: 事件类型，如 thought / decision / reminder / pattern / search / coaching / report
@@ -125,13 +127,20 @@ def record_activity(
         user_id: 用户 ID（默认 local）
 
     Returns:
-        {recorded: true/false, activity_id}
+        {recorded: true/false, activity_id, contradiction: {has_contradiction, reason, conflicts}}
     """
     store = get_user_store()
     activity_id = store.record_activity(user_id=user_id, activity_type=activity_type, detail=detail)
     if activity_id is None:
         return {"recorded": False, "error": f"用户 {user_id} 不存在，请先调用 user_create_profile"}
-    return {"recorded": True, "activity_id": activity_id}
+    from .contradiction_tools import detect_with_history
+    contradiction = detect_with_history(
+        user_id=user_id,
+        new_statement=detail,
+        activity_type=activity_type,
+        exclude_id=activity_id,
+    )
+    return {"recorded": True, "activity_id": activity_id, "contradiction": contradiction}
 
 
 @user_tools.tool()
@@ -167,3 +176,21 @@ def get_retention(user_id: str = "local") -> dict:
     if not retention:
         return {"exists": False, "error": f"用户 {user_id} 不存在，请先调用 user_create_profile"}
     return {"exists": True, "retention": retention}
+
+
+@user_tools.tool()
+def delete_user(user_id: str = "local") -> dict:
+    """删除用户画像及活跃历史，用于数据重置。
+
+    删除指定用户的 profile 及全部活跃记录（users 表 + user_activity 表），
+    不可恢复，请谨慎使用。默认删除 local 单用户。
+
+    Args:
+        user_id: 用户 ID（默认 local）
+
+    Returns:
+        {deleted: true/false, user_id} — deleted 表示是否存在并成功删除
+    """
+    store = get_user_store()
+    deleted = store.delete_user(user_id=user_id)
+    return {"deleted": deleted, "user_id": user_id}
