@@ -8,7 +8,6 @@ export function TopNav() {
     <header
       className="mf-gh"
       data-mf-gh="v4"
-      data-fixed="1"
       style={
         {
           '--mf-gh-bg': '#FCFAF6',

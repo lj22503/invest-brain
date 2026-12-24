@@ -8,7 +8,7 @@ export default function Home() {
   return (
     <>
     <TopNav />
-    <main className="min-h-screen pt-[100px]">
+    <main className="min-h-screen pt-0">
 
       {/* ========== Hero ========== */}
       <section className="min-h-[90vh] flex items-center px-6 md:px-12 lg:px-20 py-12 md:py-20 relative overflow-hidden">
@@ -17,8 +17,8 @@ export default function Home() {
 
         <div className="relative z-10 w-full max-w-7xl mx-auto flex flex-col lg:flex-row items-center gap-10 lg:gap-16">
           {/* Left: 文案 */}
-          <div className="flex-1 text-center lg:text-left">
-            <div className="text-ink-light text-xs tracking-wide mb-4 max-w-lg lg:max-w-none leading-relaxed">
+          <div className="flex-1 text-left">
+            <div className="text-ink-light text-xs tracking-wide mb-4 max-w-full leading-relaxed">
               Brain 不是 App — 是给 AI 用的 <span className="text-vermillion font-medium">35 个投资纪律 Skill 库</span><br />
               通过 MCP 协议接入 Claude / Cursor / 任意 AI，立即获得「镜子 + 纪律锚点」能力
             </div>
@@ -33,7 +33,7 @@ export default function Home() {
             <p className="text-ink-light text-lg md:text-xl font-light mb-10 max-w-lg lg:max-w-none">
               不是投顾，不给建议。是一个让你「越用越聪明」的投资大脑 —— 通过 AI 帮你建立自己的投研纪律。
             </p>
-            <div className="flex gap-4 justify-center lg:justify-start flex-wrap">
+            <div className="flex gap-3 sm:gap-4 justify-start flex-wrap">
               <DownloadButton variant="primary" />
               <Link
                 href="/try"
@@ -61,14 +61,14 @@ export default function Home() {
           </p>
         </div>
 
-        <div className="grid grid-cols-2 md:flex md:flex-wrap gap-6 mt-12">
+        <div className="grid grid-cols-1 sm:grid-cols-2 md:flex md:flex-wrap gap-3 sm:gap-6 mt-12">
           {[
             { source: '消息推送', quote: '"茅台涨停了！快追！"' },
             { source: '朋友圈', quote: '"新能源政策重大利好！"' },
             { source: '财经头条', quote: '"央行放水，流动性拐点来了"' },
             { source: '群聊', quote: '"听说明天要暴跌，先跑吗？"' },
           ].map((item) => (
-            <div key={item.source} className="flex-1 min-w-[200px] bg-white border border-border rounded-lg p-6 relative shadow-sm">
+            <div key={item.source} className="flex-1 min-w-0 bg-white border border-border rounded-lg p-4 sm:p-6 relative shadow-sm">
               <div className="text-ink-faint text-xs tracking-[0.08em] mb-3">{item.source}</div>
               <p className="text-ink font-serif">{item.quote}</p>
             </div>
