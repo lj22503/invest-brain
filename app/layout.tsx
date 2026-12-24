@@ -2,14 +2,22 @@ import type { Metadata } from 'next'
 import './globals.css'
 
 export const metadata: Metadata = {
+  metadataBase: new URL('https://brain.mangofolio.com'),
   title: 'InvestBrain — 投资第二大脑',
   description: '有经验投资者的纪律自主工具。锚定最重要的事，不被市场吹走。',
-  keywords: ['投资', '纪律', '行为审计', '投资锚点', '大师思想库'],
+  alternates: { canonical: '/' },
   openGraph: {
     title: 'InvestBrain — 投资第二大脑',
     description: '有经验投资者的纪律自主工具',
+    url: 'https://brain.mangofolio.com',
+    siteName: 'InvestBrain',
     type: 'website',
     locale: 'zh_CN',
+  },
+  twitter: {
+    card: 'summary',
+    title: 'InvestBrain — 投资第二大脑',
+    description: '有经验投资者的纪律自主工具。锚定最重要的事，不被市场吹走。',
   },
   robots: {
     index: true,
