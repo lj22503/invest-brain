@@ -15,7 +15,7 @@ export default function Home() {
         <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(232,160,144,0.08)_0%,transparent_70%)] pointer-events-none" />
         <div className="absolute top-1/3 right-[35%] w-[300px] h-[400px] bg-[radial-gradient(ellipse_at_center,rgba(184,178,166,0.06)_0%,transparent_70%)] rotate-[-12deg] pointer-events-none" />
 
-        <div className="relative z-10 w-full max-w-7xl mx-auto flex flex-col lg:flex-row items-center gap-10 lg:gap-16">
+        <div className="relative z-10 w-full max-w-[1120px] mx-auto flex flex-col lg:flex-row items-center gap-10 lg:gap-16">
           {/* Left: 文案 */}
           <div className="flex-1 text-left">
             <div className="text-ink-light text-xs tracking-wide mb-4 max-w-full leading-relaxed">

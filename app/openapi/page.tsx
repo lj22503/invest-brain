@@ -376,7 +376,7 @@ export default function OpenApiPage() {
   return (
     <main className="min-h-screen pt-[72px] pb-24">
       {/* ===== Hero ===== */}
-      <section className="px-8 py-16 max-w-6xl mx-auto">
+      <section className="px-8 py-16 max-w-[1120px] mx-auto">
         <div className="text-vermillion text-xs tracking-[0.24em] font-medium mb-3">INSTALL BRAIN</div>
         <h1 className="font-serif text-5xl md:text-6xl font-black mb-4 leading-tight tracking-wide">
           安装 Brain · 让你的 AI 获得投资纪律
@@ -389,7 +389,7 @@ export default function OpenApiPage() {
       </section>
 
       {/* ===== Install Tabs ===== */}
-      <section className="px-8 max-w-6xl mx-auto mb-12">
+      <section className="px-8 max-w-[1120px] mx-auto mb-12">
         <div className="flex gap-2 border-b border-border">
           <button
             onClick={() => setTab("human")}
@@ -416,7 +416,7 @@ export default function OpenApiPage() {
 
       {/* ===== Tab A: for Human ===== */}
       {tab === "human" && (
-        <section className="px-8 max-w-6xl mx-auto mb-16">
+        <section className="px-8 max-w-[1120px] mx-auto mb-16">
           <h2 className="font-serif text-3xl font-bold mb-2">5 步把 Brain 装到你的 AI 上</h2>
           <p className="text-ink-light text-sm mb-10">Linux / macOS 终端操作，预计 10 分钟</p>
 
@@ -520,7 +520,7 @@ pip install -r requirements.txt`} />
 
       {/* ===== Tab B: for Agent ===== */}
       {tab === "agent" && (
-        <section className="px-8 max-w-6xl mx-auto mb-16">
+        <section className="px-8 max-w-[1120px] mx-auto mb-16">
           <h2 className="font-serif text-3xl font-bold mb-2">让你的 AI Agent 接入 Brain</h2>
           <p className="text-ink-light text-sm mb-10">Brain 暴露 35 个 MCP Tools，Agent 通过 MCP 协议调用</p>
 
@@ -674,7 +674,7 @@ pip install -r requirements.txt`} />
       {tab === "agent" && (
         <>
           {/* ===== Filter ===== */}
-          <section className="px-8 max-w-6xl mx-auto mb-8">
+          <section className="px-8 max-w-[1120px] mx-auto mb-8">
             <div className="flex flex-wrap gap-2">
               {CATEGORIES.map((cat) => (
                 <button
@@ -693,7 +693,7 @@ pip install -r requirements.txt`} />
           </section>
 
           {/* ===== Skill Grid ===== */}
-          <section className="px-8 max-w-6xl mx-auto">
+          <section className="px-8 max-w-[1120px] mx-auto">
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
               {filtered.map((skill) => (
                 <div
@@ -782,7 +782,7 @@ pip install -r requirements.txt`} />
       )}
 
       {/* ===== Two Paths ===== */}
-      <section className="px-8 py-16 max-w-6xl mx-auto mt-8">
+      <section className="px-8 py-16 max-w-[1120px] mx-auto mt-8">
         <div className="bg-paper border border-border rounded-xl p-8">
           <h2 className="font-serif text-2xl font-bold mb-4">两条路径</h2>
           <p className="text-ink-light text-sm mb-6">选一条适合你的</p>
@@ -842,7 +842,7 @@ pip install -r requirements.txt`} />
       </section>
 
       {/* ===== Footer ===== */}
-      <section className="px-8 max-w-6xl mx-auto text-xs text-ink-faint leading-relaxed">
+      <section className="px-8 max-w-[1120px] mx-auto text-xs text-ink-faint leading-relaxed">
         <p>
           <strong className="text-ink-light">协议:</strong> MCP (Model Context Protocol) ·
           <strong className="text-ink-light ml-2">传输:</strong> stdio / HTTP ·
