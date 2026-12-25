@@ -30,7 +30,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="zh-CN">
       <head>
-        <link rel="stylesheet" href="/mf-gh-v4.css?v=v5.1" data-mf-gh="v4" />
+        <link rel="stylesheet" href="/mf-gh-v4.css?v=v5.2" data-mf-gh="v4" />
         <script defer src="https://cloud.umami.is/script.js" data-website-id="fa3ce74-eb17-412d-abd1-348e1228231c"></script>
         <script
           type="application/ld+json"
